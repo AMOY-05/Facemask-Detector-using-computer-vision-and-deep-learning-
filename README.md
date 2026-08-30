@@ -51,17 +51,22 @@ MobileNetV2 Mask Classifier
 face-mask-detector/
 │
 ├── app/
-│   └── mask_detector.py
+│   ├── __init__.py
+│   └── detector.py
 │
 ├── models/
 │   ├── deploy.prototxt
 │   └── res10_300x300_ssd_iter_140000.caffemodel
 │
-├── Data Cleaning/
-│   └── Facemask.ipynb
+├── notebooks/
+│   ├── 01_dataset_cleaning.ipynb
+│   ├── 02_model_training.ipynb
+│   └── 03_model_evaluation.ipynb
 │
-├── dataset/
-│   └── .gitkeep
+├── results/
+│   ├── confusion_matrix.png
+│   ├── training_history.png
+│   └── classification_report.txt
 │
 ├── requirements.txt
 ├── .gitignore
