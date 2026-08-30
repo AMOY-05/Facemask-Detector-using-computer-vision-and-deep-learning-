@@ -1,40 +1,161 @@
-📖 Detailed Description:
-The Face Mask Detection System is a computer vision project that uses deep learning techniques to identify whether individuals are wearing face masks. The system processes images or video streams, detects faces, and classifies them into categories such as with mask or without mask.
-This project typically combines face detection algorithms (Haar Cascades, CLAHE, or Gaussian Blur) with a Convolutional Neural Network (CNN) classifier trained on labeled datasets. It can be deployed for real-time monitoring using webcams or integrated into surveillance systems.
-The project demonstrates practical applications of AI in public health, safety compliance, and automated monitoring systems.
+# 😷 Real-Time Face Mask Detection System
 
-⚙️ Features:
-Real-time face mask detection via webcam.
-Classification: Mask / No Mask.
-Deep learning-based image classification.
-Integration with face detection models.
-Bounding box visualization with labels.
-Fast and efficient inference.
-Can be extended to detect improper mask usage
+A real-time computer vision system that detects human faces from a webcam and classifies whether each detected person is wearing a face mask.
 
-🛠️ Tech Stack:
-Programming Language: Python
-Libraries: OpenCV, NumPy, os
-Deep Learning: TensorFlow / Keras
-Model: Convolutional Neural Network (CNN)
-Environment: Jupyter Notebook / render
+## 🚀 Features
 
-🚀 How It Works:
-Capture image or video frame
-Detect faces using a face detection model
-Preprocess detected face regions
-Pass the face into a trained CNN model
-Classify as Mask or No Mask
-Display results with bounding boxes and labels
+* Real-time webcam detection
+* OpenCV DNN face detection
+* MobileNetV2-based mask classification
+* Mask / No Mask classification
+* Confidence score
+* Visual warning for people without masks
+* Audio alert for detected violations
+* Press `Q` to stop the webcam
 
-📸 System Workflow:
-Face Detection & Classification
+## 🧠 System Architecture
 
-📸 Example Use Case:
-Monitoring mask compliance in public places
-Integration into CCTV surveillance systems
-Entry control systems in offices or schools
-Health and safety enforcement
+```text
+Webcam
+   ↓
+OpenCV DNN Face Detector
+   ↓
+Face Detection
+   ↓
+Face Cropping
+   ↓
+Image Preprocessing
+   ↓
+MobileNetV2 Mask Classifier
+   ↓
+┌───────────────┬────────────────┐
+│     MASK      │    NO MASK     │
+│   Green Box   │    Red Box     │
+└───────────────┴────────────────┘
+                       ↓
+                  Audio Alert
+```
 
-🏷️ Tags:
-computer-vision deep-learning face-detection opencv cnn python ai mask-detection
+## 🛠️ Technologies
+
+* Python
+* TensorFlow / Keras
+* MobileNetV2
+* OpenCV
+* NumPy
+* OpenCV DNN
+
+## 📂 Project Structure
+
+```text
+face-mask-detector/
+│
+├── app/
+│   └── mask_detector.py
+│
+├── models/
+│   ├── deploy.prototxt
+│   └── res10_300x300_ssd_iter_140000.caffemodel
+│
+├── Data Cleaning/
+│   └── Facemask.ipynb
+│
+├── dataset/
+│   └── .gitkeep
+│
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── LICENSE
+```
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/face-mask-detector.git
+cd face-mask-detector
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## ▶️ Running the Detector
+
+Make sure your webcam is connected.
+
+Then run:
+
+```bash
+python app/mask_detector.py
+```
+
+The system will open the webcam and begin detecting faces.
+
+Press:
+
+```text
+Q
+```
+
+to close the webcam.
+
+## 📊 Machine Learning Pipeline
+
+The project follows this pipeline:
+
+1. Dataset collection
+2. Dataset cleaning
+3. Image preprocessing
+4. Data augmentation
+5. Transfer learning
+6. MobileNetV2 training
+7. Model evaluation
+8. OpenCV DNN face detection
+9. Real-time mask classification
+10. Audio alert integration
+
+## ⚠️ Dataset
+
+The training dataset is not included in this repository.
+
+Place the dataset locally inside:
+
+```text
+dataset/
+├── with_mask/
+└── without_mask/
+```
+
+## 🔮 Future Improvements
+
+* Improve face detection under difficult lighting
+* Add multi-person tracking
+* Improve inference speed
+* Convert the model to TensorFlow Lite
+* Deploy to an edge device
+* Add violation logging
+* Add a web dashboard
+* Add hardware buzzer integration
+
+## 👨‍💻 Author
+
+Oyediran Abdulmalik Adewale
+
+Mechatronics and Systems Engineering
